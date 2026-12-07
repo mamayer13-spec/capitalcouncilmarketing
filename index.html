@@ -24,29 +24,32 @@
 
 <main>
   <section class="hero">
-    <div class="hero__schein" aria-hidden="true"></div>
-    <div class="rahmen hero__raster">
-      <div class="hero__text">
-        <h1>From the first ad<br><span class="blau">to the signed deal.</span></h1>
-        <p class="hero__lead">MR 28 Growth LLC is a B2B sales and marketing agency. We run paid advertising and book qualified sales meetings for our clients.</p>
-        <ul class="marken">
-          <li>Media buying</li>
-          <li>Meeting setting</li>
-        </ul>
-      </div>
-
-      <figure class="roadmap" aria-label="From paid ads to qualified leads, booked meetings and closed deals">
-        <svg class="roadmap__weg" viewBox="0 0 400 460" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M70 30 C70 110, 330 90, 330 170 S70 250, 70 320 S330 380, 330 440"/>
-        </svg>
-        <ol class="roadmap__stationen">
-          <li class="station" style="--x:17.5%;--y:6.5%"><span class="station__punkt">1</span><div class="station__karte"><b>Paid ads</b><span>Meta campaigns</span></div></li>
-          <li class="station station--rechts" style="--x:82.5%;--y:37%"><span class="station__punkt">2</span><div class="station__karte"><b>Qualified leads</b></div></li>
-          <li class="station" style="--x:17.5%;--y:69.5%"><span class="station__punkt">3</span><div class="station__karte"><b>Booked meetings</b></div></li>
-          <li class="station station--rechts station--ziel" style="--x:82.5%;--y:95.5%"><span class="station__punkt">4</span><div class="station__karte"><b>Closed deals</b><span>by the client's closers</span></div></li>
-        </ol>
-      </figure>
+    <div class="hero__kacheln" aria-hidden="true">
+      <span class="kachel kachel--1"><i class="ic ic--ads"></i></span>
+      <span class="kachel kachel--2"><i class="ic ic--tel"></i></span>
+      <span class="kachel kachel--3"><i class="ic ic--kal"></i></span>
+      <span class="kachel kachel--4"><i class="ic ic--deal"></i></span>
     </div>
+    <div class="rahmen hero__text">
+      <p class="pille"><span class="pille__marke">B2B</span>Media buying · Meeting setting</p>
+      <h1>From the first ad <span class="schalter" aria-hidden="true"><i></i></span><br><span class="blau">to the signed deal.</span></h1>
+      <p class="hero__lead">MR 28 Growth LLC is a B2B sales and marketing agency. We run paid advertising and book qualified sales meetings for our clients.</p>
+      <a class="knopf" href="#approach">How we work</a>
+    </div>
+
+    <div class="boegen" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <figure class="roadmap" aria-label="From paid ads to qualified leads, booked meetings and closed deals">
+      <svg class="roadmap__weg" viewBox="0 0 400 460" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M70 30 C70 110, 330 90, 330 170 S70 250, 70 320 S330 380, 330 440"/>
+      </svg>
+      <ol class="roadmap__stationen">
+        <li class="station" style="--x:17.5%;--y:6.5%"><span class="station__punkt"><i class="ic ic--ads"></i></span><div class="station__karte"><b>Paid ads</b><span>Meta campaigns</span></div></li>
+        <li class="station station--rechts" style="--x:82.5%;--y:37%"><span class="station__punkt"><i class="ic ic--filter"></i></span><div class="station__karte"><b>Qualified leads</b></div></li>
+        <li class="station" style="--x:17.5%;--y:69.5%"><span class="station__punkt"><i class="ic ic--kal"></i></span><div class="station__karte"><b>Booked meetings</b></div></li>
+        <li class="station station--rechts station--ziel" style="--x:82.5%;--y:95.5%"><span class="station__punkt"><i class="ic ic--deal"></i></span><div class="station__karte"><b>Closed deals</b><span>by the client's closers</span></div></li>
+      </ol>
+    </figure>
   </section>
 
   <section class="abschnitt" id="services">
@@ -55,9 +58,14 @@
       <div class="zwei">
         <article class="karte">
           <div class="karte__bild" aria-hidden="true">
-            <div class="zeile zeile--aktiv"><i class="ic ic--ads"></i>Meta campaign<b class="haken"></b></div>
-            <div class="zeile"><i class="ic ic--text"></i>Hook &amp; caption<b class="haken"></b></div>
-            <div class="zeile zeile--leise"><i class="ic ic--bild"></i>Multi-format creative<b class="lauf"></b></div>
+            <div class="anzeige">
+              <div class="anzeige__kopf"><span class="avatar"></span><span class="anzeige__name"><b><i></i></b><em>Sponsored</em></span></div>
+              <div class="anzeige__text"><i style="width:92%"></i><i style="width:64%"></i></div>
+              <div class="anzeige__bild"><span class="spielen"></span></div>
+              <div class="anzeige__fuss"><span><i style="width:70%"></i><i style="width:45%"></i></span><b>Learn more</b></div>
+            </div>
+            <div class="chip chip--a"><i class="ic ic--text"></i>Hook &amp; caption<b class="haken"></b></div>
+            <div class="chip chip--b"><i class="ic ic--bild"></i>Multi-format creative</div>
           </div>
           <h3>Paid advertising &amp; media buying</h3>
           <p>Planning, producing and running paid social campaigns that bring in leads.</p>
@@ -69,9 +77,19 @@
         </article>
         <article class="karte">
           <div class="karte__bild" aria-hidden="true">
-            <div class="zeile zeile--aktiv"><i class="ic ic--tel"></i>Lead contacted<b class="haken"></b></div>
-            <div class="zeile"><i class="ic ic--filter"></i>Lead qualified<b class="haken"></b></div>
-            <div class="zeile zeile--leise"><i class="ic ic--kal"></i>Sales call booked<b class="lauf"></b></div>
+            <div class="kalender">
+              <div class="kalender__kopf"><b>Sales calls</b><span><i></i><i></i></span></div>
+              <div class="kalender__tage"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+              <div class="kalender__raster">
+                <i style="--s:1;--z:1;--h:1"></i>
+                <i style="--s:3;--z:2;--h:2" class="gebucht"><b>Sales call booked</b><em>Video call</em></i>
+                <i style="--s:2;--z:3;--h:1"></i>
+                <i style="--s:5;--z:1;--h:2"></i>
+                <i style="--s:4;--z:4;--h:1"></i>
+              </div>
+            </div>
+            <div class="chip chip--a"><i class="ic ic--tel"></i>Lead contacted<b class="haken"></b></div>
+            <div class="chip chip--b"><i class="ic ic--filter"></i>Lead qualified<b class="haken"></b></div>
           </div>
           <h3>Meeting setting</h3>
           <p>Contacting and qualifying leads, then booking sales calls for the client's closers.</p>
