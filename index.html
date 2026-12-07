@@ -13,7 +13,7 @@
 
 <header class="kopf">
   <div class="rahmen kopf__inner">
-    <a class="marke" href="/"><span class="marke__ring" aria-hidden="true"></span>MR 28 Growth</a>
+    <a class="marke" href="/"><span class="marke__zeichen" aria-hidden="true"></span>MR 28 Growth</a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#work">Work</a>
@@ -25,38 +25,45 @@
 
 <main>
   <section class="hero">
+    <div class="hero__schein" aria-hidden="true"></div>
     <div class="rahmen hero__raster">
-      <div>
-        <h1>From the first ad to the signed deal.</h1>
+      <div class="hero__text">
+        <p class="vorzeile">B2B sales &amp; marketing agency</p>
+        <h1>From the first ad<br><span class="blau">to the signed deal.</span></h1>
         <p class="hero__lead">MR 28 Growth LLC is a B2B sales and marketing agency. We run paid advertising and book qualified sales meetings for our clients.</p>
         <ul class="marken">
           <li>Media buying</li>
           <li>Meeting setting</li>
         </ul>
       </div>
-      <figure class="weg" aria-label="From paid ads to qualified leads, booked meetings and closed deals">
-        <svg viewBox="0 0 440 260" aria-hidden="true">
-          <path class="weg__linie" d="M40 210 H120 L160 160 H240 L280 110 H340 L380 60 H410"/>
-          <circle class="weg__punkt" cx="60" cy="210" r="9"/>
-          <circle class="weg__punkt" cx="190" cy="160" r="9"/>
-          <circle class="weg__punkt" cx="300" cy="110" r="9"/>
-          <circle class="weg__punkt weg__punkt--ziel" cx="395" cy="60" r="10"/>
-        </svg>
-        <ol class="weg__stationen">
-          <li style="--x:13.6%;--y:80.8%"><b>Paid ads</b><span>Meta campaigns</span></li>
-          <li style="--x:43.2%;--y:61.5%"><b>Qualified leads</b></li>
-          <li style="--x:68.2%;--y:42.3%"><b>Booked meetings</b></li>
-          <li style="--x:89.8%;--y:23.1%"><b>Closed deals</b><span>by the client's closers</span></li>
-        </ol>
+
+      <figure class="buehne" aria-label="From paid ads to qualified leads, booked meetings and closed deals">
+        <div class="stufen" aria-hidden="true">
+          <div class="stufe" style="--h:28%"><span>Paid ads</span></div>
+          <div class="stufe" style="--h:48%"><span>Qualified leads</span></div>
+          <div class="stufe" style="--h:68%"><span>Booked meetings</span></div>
+          <div class="stufe stufe--ziel" style="--h:90%"><span>Closed deals</span></div>
+        </div>
+        <span class="pille" style="--l:0%;--t:12%">Meta campaigns</span>
+        <span class="pille" style="--l:34%;--t:0%">Ad scripts &amp; hooks</span>
+        <span class="pille" style="--l:-2%;--t:36%">Lead qualification</span>
+        <span class="pille" style="--l:34%;--t:21%">Booked sales calls</span>
+        <span class="pille pille--dunkel" style="--l:28%;--t:91%">Closed by the client's closers</span>
       </figure>
     </div>
   </section>
 
   <section class="abschnitt" id="services">
     <div class="rahmen">
-      <h2>Services</h2>
+      <p class="vorzeile">Services</p>
+      <h2>Two services, <span class="blau">one pipeline.</span></h2>
       <div class="zwei">
         <article class="karte">
+          <div class="karte__bild" aria-hidden="true">
+            <div class="zeile zeile--aktiv"><i class="ic ic--ads"></i>Meta campaign<b class="haken"></b></div>
+            <div class="zeile"><i class="ic ic--text"></i>Hook &amp; caption<b class="haken"></b></div>
+            <div class="zeile zeile--leise"><i class="ic ic--bild"></i>Multi-format creative<b class="lauf"></b></div>
+          </div>
           <h3>Paid advertising &amp; media buying</h3>
           <p>Planning, producing and running paid social campaigns that bring in leads.</p>
           <ul class="punkte">
@@ -66,6 +73,11 @@
           </ul>
         </article>
         <article class="karte">
+          <div class="karte__bild" aria-hidden="true">
+            <div class="zeile zeile--aktiv"><i class="ic ic--tel"></i>Lead contacted<b class="haken"></b></div>
+            <div class="zeile"><i class="ic ic--filter"></i>Lead qualified<b class="haken"></b></div>
+            <div class="zeile zeile--leise"><i class="ic ic--kal"></i>Sales call booked<b class="lauf"></b></div>
+          </div>
           <h3>Meeting setting</h3>
           <p>Contacting and qualifying leads, then booking sales calls for the client's closers.</p>
           <ul class="punkte">
@@ -78,44 +90,47 @@
     </div>
   </section>
 
-  <section class="abschnitt abschnitt--flaeche" id="work">
+  <section class="abschnitt abschnitt--eng" id="work">
     <div class="rahmen">
+      <p class="vorzeile">Work</p>
       <h2>Selected work</h2>
       <p class="leise">Client names are kept confidential and are available on request.</p>
-      <div class="projekte">
-        <div class="projekt">
-          <div>
-            <h3>Online education brand</h3>
-            <p class="meta">German-speaking market (DACH) · Paid advertising</p>
-          </div>
+      <div class="zwei projekte">
+        <article class="projekt">
+          <ul class="schilder"><li>DACH</li><li>Paid advertising</li></ul>
+          <h3>Online education brand</h3>
+          <p class="meta">German-speaking market (DACH) · Paid advertising</p>
           <p>Multi-format Meta ad production for the brand's online course: ad scripts, hooks, captions and creative direction, written in the founder's own voice for an audience in Germany, Austria and Switzerland.</p>
-        </div>
-        <div class="projekt">
-          <div>
-            <h3>Online education company</h3>
-            <p class="meta">Dubai, UAE · Meeting setting · Since October 2026</p>
-          </div>
+        </article>
+        <article class="projekt">
+          <ul class="schilder"><li>Dubai, UAE</li><li>Meeting setting</li></ul>
+          <h3>Online education company</h3>
+          <p class="meta">Dubai, UAE · Meeting setting · Since October 2026</p>
           <p>Ongoing sales partnership: contacting and qualifying prospects and booking sales calls, invoiced as commission.</p>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="abschnitt" id="approach">
+  <section class="abschnitt abschnitt--eng" id="approach">
     <div class="rahmen">
-      <h2>How we work</h2>
-      <ol class="schritte">
-        <li><h3>Direct outreach</h3><p>New clients come through direct outreach and referrals.</p></li>
-        <li><h3>Call</h3><p>Scope and terms are agreed on a phone or video call.</p></li>
-        <li><h3>Delivery</h3><p>Campaigns and outreach are delivered remotely.</p></li>
-        <li><h3>Invoice</h3><p>Work is invoiced per agreed period or as commission.</p></li>
-      </ol>
+      <div class="tafel">
+        <h2>How we work</h2>
+        <p class="tafel__unter">Four steps from the first contact to the invoice.</p>
+        <ol class="schritte">
+          <li><span class="nr">1.</span><h3>Direct outreach</h3><p>New clients come through direct outreach and referrals.</p></li>
+          <li><span class="nr">2.</span><h3>Call</h3><p>Scope and terms are agreed on a phone or video call.</p></li>
+          <li><span class="nr">3.</span><h3>Delivery</h3><p>Campaigns and outreach are delivered remotely.</p></li>
+          <li><span class="nr">4.</span><h3>Invoice</h3><p>Work is invoiced per agreed period or as commission.</p></li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <section class="abschnitt abschnitt--flaeche" id="about">
+  <section class="abschnitt" id="about">
     <div class="rahmen zwei zwei--ueber">
       <div>
+        <p class="vorzeile">Company</p>
         <h2>About</h2>
         <p>MR 28 Growth LLC is founded and run by Michael Reichl, who works in sales and marketing from Sofia, Bulgaria. The company is registered in Wyoming, USA, and works with clients internationally, with a focus on the German-speaking market.</p>
         <p class="leise">Formerly MR 28 Media Consulting LLC.</p>
