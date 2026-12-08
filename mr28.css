@@ -301,3 +301,6 @@ h1, h2, .hero h1, .karte > h3, .projekt h3, .schritte h3 { letter-spacing: -0.04
 .sprache a:hover { color: var(--text); }
 
 @media (max-width: 560px) { .sprache { grid-column: 3; } }
+
+html[lang="de"] .hero__text { max-width: 1060px; }
+html[lang="de"] .hero h1 { font-size: clamp(2.2rem, 5.4vw, 4.9rem); }
