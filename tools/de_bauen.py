@@ -62,6 +62,7 @@ START = [
  ('<dt>Company</dt>', '<dt>Firma</dt>'), ('<dt>Owner</dt>', '<dt>Inhaber</dt>'), ('<dt>Registered address</dt>', '<dt>Eingetragene Adresse</dt>'),
  ('<dt>Services</dt><dd>Media buying · Meeting setting</dd>', '<dt>Leistungen</dt><dd>Media Buying · Terminvereinbarung</dd>'),
  ('>Contact</a>', '>Kontakt</a>'),
+ ('>Book a call</a>', '>Termin buchen</a>'),
  ('<meta property="og:title" content="MR 28 Growth LLC | B2B sales and marketing">', '<meta property="og:title" content="MR 28 Growth LLC | B2B-Vertrieb und Marketing">'),
  ('content="We run paid advertising and book qualified sales meetings for our clients."', 'content="Wir schalten bezahlte Werbung und vereinbaren qualifizierte Verkaufstermine für unsere Kunden."'),
  ('<meta property="og:url" content="https://www.diekundenmaschine.de/">', '<meta property="og:url" content="https://www.diekundenmaschine.de/de/">'),
@@ -179,6 +180,6 @@ for datei, (titel, desc, inhalt) in RECHT.items():
     s = re.sub(r'<title>[^<]*</title>', f'<title>{titel} | MR 28 Growth LLC</title>', s)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s)
     s = s.replace('<html lang="en">', '<html lang="de">')
-    s = ersetze(s, [('>Services</a>', '>Leistungen</a>'), ('>Work</a>', '>Projekte</a>'), ('>Approach</a>', '>Ablauf</a>'), ('>About</a>', '>Über uns</a>'), ('>Contact</a>', '>Kontakt</a>')] + GEMEINSAM, datei)
+    s = ersetze(s, [('>Services</a>', '>Leistungen</a>'), ('>Work</a>', '>Projekte</a>'), ('>Approach</a>', '>Ablauf</a>'), ('>About</a>', '>Über uns</a>'), ('>Contact</a>', '>Kontakt</a>'), ('>Book a call</a>', '>Termin buchen</a>')] + GEMEINSAM, datei)
     open('de/' + datei, 'w').write(sprache(pfade(s, '/' + datei), '/' + datei, '/de/' + datei))
 print('de/ gebaut')
