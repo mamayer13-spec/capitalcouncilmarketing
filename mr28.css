@@ -6,7 +6,7 @@
    Blau-Anker bleibt das Kundenmaschine-Blau #1B5FCC, aufgehellt Richtung Himmelblau.
    Die Rechtsseiten nutzen weiter styles.css. */
 :root {
-  --c1: #4C8DFF; --c2: #1F63F0; --c3: #1648D8; --c4: #38BDF8;
+  --c1: #3F7FE0; --c2: #1B5FCC; --c3: #144A9E; --c4: #2BA8F0;
   --bg: #FFFFFF;
   --flaeche: #F5F9FE;
   --rand: #E3EBF5;
@@ -20,7 +20,7 @@
   --glas: rgba(255, 255, 255, 0.72);
   --schatten: 0 1px 2px rgba(10, 37, 64, 0.04), 0 12px 32px color-mix(in srgb, var(--c2) 8%, transparent);
   --breite: 1180px;
-  --kopfschrift: "Archivo", system-ui, sans-serif;
+  --kopfschrift: "Inter", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -281,3 +281,8 @@ a { color: var(--blau); text-decoration: none; }
 .kalender__raster .gebucht { animation: ploppen .6s cubic-bezier(.2,.7,.2,1.2) both; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Gewählt 8.12. (Manuel): Inter, Kundenmaschine-Blau, Logo MR hoch 28 */
+h1, h2, .hero h1, .karte > h3, .projekt h3, .schritte h3 { letter-spacing: -0.045em; font-stretch: 100%; }
+.marke { gap: 4px; }
+.marke__zeichen--potenz { width: 72px; height: 42px; border-radius: 0; box-shadow: none; }
