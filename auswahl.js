@@ -21,6 +21,8 @@
   ];
   var MR28FORM = "M0 70 V10 Q0 0 10 0 H22 Q26 0 28 3.5 L38 21 L48 3.5 Q50 0 54 0 H76 Q100 0 100 22 Q100 39 87 44 L99.5 73 Q102 80 94 80 H84 Q80 80 78.5 76.5 L69 54 H65 V74 Q65 80 59 80 H52 Q46 80 46 74 V62 Q46 57 41 57 H31 Q26 57 26 62 V74 Q26 80 20 80 H10 Q0 80 0 70 Z";
   var LOGOS = [
+    { n: "MR²⁸ Blau", potenz: "blau" },
+    { n: "MR²⁸ Dunkel", potenz: "dunkel" },
     { n: "Block", bloecke: 0 },
     { n: "Block Kachel", bloecke: 0, kachel: true },
     { n: "MR 28 rund", frei: true },
@@ -43,7 +45,7 @@
     '.auswahl button.an{background:#23262F;color:#fff;border-color:#23262F}.auswahl i{display:inline-block;width:14px;height:14px;border-radius:50%}' +
     '.auswahl__kopf{display:flex;justify-content:space-between;align-items:center;font-weight:700}.auswahl__zu{border:0!important;background:none!important;font-size:18px!important}' +
     '.auswahl--klein{width:auto}.auswahl--klein .auswahl__rumpf{display:none}.auswahl__stand{margin-top:12px;font-size:12px;color:#6B7280}' +
-    '.auswahl button svg{width:22px!important;height:20px!important;filter:none!important;box-shadow:none!important}.marke__zeichen{display:block}.marke__zeichen--bloecke{width:68px!important;height:36px!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--c2) 30%,transparent))}.marke__zeichen--frei{width:56px!important;height:45px!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--c2) 30%,transparent))}';
+    '.auswahl button svg{width:22px!important;height:20px!important;filter:none!important;box-shadow:none!important}.marke__zeichen{display:block}.marke__zeichen--potenz{width:72px!important;height:42px!important;border-radius:0!important;box-shadow:none!important;background:none!important}.marke__zeichen--bloecke{width:68px!important;height:36px!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--c2) 30%,transparent))}.marke__zeichen--frei{width:56px!important;height:45px!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--c2) 30%,transparent))}';
   document.head.appendChild(stil);
 
   function bloeckeForm() {
@@ -53,8 +55,17 @@
     var cx = 60.5;
     return '<mask id="lb' + id + '"><rect x="-10" y="-10" width="140" height="90" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 33.5 Q36 27 42.5 27 Q49 27 49 33 Q49 37 45 41 L36.5 48.5 H49.5"/><circle cx="' + cx + '" cy="32.2" r="4.6"/><circle cx="' + cx + '" cy="43" r="6"/></g></mask>';
   }
+  function potenz(id, art) {
+    var gv = '<linearGradient id="lg' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="150" y2="90"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".5" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient>';
+    var mr = art === "blau" ? "url(#lg" + id + ")" : "#23262F";
+    var hoch = art === "blau" ? "url(#lg" + id + ")" : "var(--c2)";
+    return '<svg class="marke__zeichen marke__zeichen--potenz" viewBox="0 0 150 87" aria-hidden="true"><defs>' + gv + '<clipPath id="lc' + id + '"><rect x="-5" y="0" width="160" height="100"/></clipPath></defs>' +
+      '<g fill="none" stroke="' + mr + '" stroke-width="13" clip-path="url(#lc' + id + ')"><path d="M6.5 87 V0"/><path d="M4 -12 L30 62 Q34 72 40 72 Q46 72 50 62 L66 18 Q70 6.5 80 6.5 H88 Q108 6.5 108 26 Q108 45 88 45 H80"/><path d="M88 45 L110 80"/></g>' +
+      '<g fill="none" stroke="' + hoch + '" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M119 10.5 Q119 4 125.5 4 Q132 4 132 10 Q132 14 128 18 L119.5 26.5 H132.5"/><circle cx="142.5" cy="9.2" r="4.6"/><circle cx="142.5" cy="20.6" r="5.8"/></g></svg>';
+  }
   function logoSvg(i, id) {
     var L = LOGOS[i];
+    if (L.potenz) return potenz(id, L.potenz);
     if (L.bloecke !== undefined) {
       var gv = '<linearGradient id="lg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".5" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient>';
       var w = 100 + L.bloecke;
