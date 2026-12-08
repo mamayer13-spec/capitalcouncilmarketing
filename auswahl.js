@@ -60,7 +60,7 @@
     var mr = art === "blau" ? "url(#lg" + id + ")" : "#23262F";
     var hoch = art === "blau" ? "url(#lg" + id + ")" : "var(--c2)";
     return '<svg class="marke__zeichen marke__zeichen--potenz" viewBox="0 0 150 87" aria-hidden="true"><defs>' + gv + '<clipPath id="lc' + id + '"><rect x="-5" y="0" width="160" height="100"/></clipPath></defs>' +
-      '<g fill="none" stroke="' + mr + '" stroke-width="13" clip-path="url(#lc' + id + ')"><path d="M6.5 87 V0"/><path d="M4 -12 L30 62 Q34 72 40 72 Q46 72 50 62 L66 18 Q70 6.5 80 6.5 H88 Q108 6.5 108 26 Q108 45 88 45 H80"/><path d="M88 45 L110 80"/></g>' +
+      '<g fill="none" stroke="' + mr + '" stroke-width="13" clip-path="url(#lc' + id + ')"><path d="M6.5 87 V0"/><path d="M4 -12 L30 62 Q34 72 40 72 Q46 72 50 62 L66 18 Q70 6.5 80 6.5 H88 Q108 6.5 108 26 Q108 45 88 45 H80"/><path d="M80 45 H82 Q92 45 97 54 L111 80"/></g>' +
       '<g fill="none" stroke="' + hoch + '" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M119 10.5 Q119 4 125.5 4 Q132 4 132 10 Q132 14 128 18 L119.5 26.5 H132.5"/><circle cx="142.5" cy="9.2" r="4.6"/><circle cx="142.5" cy="20.6" r="5.8"/></g></svg>';
   }
   function logoSvg(i, id) {
