@@ -61,6 +61,21 @@ START = [
  ('<p class="leise">Formerly MR 28 Media Consulting LLC.</p>', '<p class="leise">Früher MR 28 Media Consulting LLC.</p>'),
  ('<dt>Company</dt>', '<dt>Firma</dt>'), ('<dt>Owner</dt>', '<dt>Inhaber</dt>'), ('<dt>Registered address</dt>', '<dt>Eingetragene Adresse</dt>'),
  ('<dt>Services</dt><dd>Media buying · Meeting setting</dd>', '<dt>Leistungen</dt><dd>Media Buying · Terminvereinbarung</dd>'),
+ ('>Contact</a>', '>Kontakt</a>'),
+ ('<meta property="og:title" content="MR 28 Growth LLC | B2B sales and marketing">', '<meta property="og:title" content="MR 28 Growth LLC | B2B-Vertrieb und Marketing">'),
+ ('content="We run paid advertising and book qualified sales meetings for our clients."', 'content="Wir schalten bezahlte Werbung und vereinbaren qualifizierte Verkaufstermine für unsere Kunden."'),
+ ('<meta property="og:url" content="https://www.diekundenmaschine.de/">', '<meta property="og:url" content="https://www.diekundenmaschine.de/de/">'),
+ ('vorschau-en.jpg', 'vorschau-de.jpg'), ('content="en_US"', 'content="de_DE"'),
+ ('<h2>Book a call</h2>', '<h2>Termin buchen</h2>'),
+ ('<p>Pick a day and a time that suits you. Michael confirms the appointment by email.</p>', '<p>Wählen Sie einen Tag und eine Uhrzeit, die Ihnen passen. Michael bestätigt den Termin per E-Mail.</p>'),
+ ('<p class="leise">Or write directly: ', '<p class="leise">Oder direkt schreiben: '),
+ ('<b>Choose a day</b><span>Times in CET · 30 min · video call</span>', '<b>Tag wählen</b><span>Zeiten in MEZ · 30 Min. · Videocall</span>'),
+ ('aria-label="Day"', 'aria-label="Tag"'), ('aria-label="Time"', 'aria-label="Uhrzeit"'),
+ ('<b>Choose a time</b>', '<b>Uhrzeit wählen</b>'),
+ ('<label>Company<input', '<label>Firma<input'), ('<label class="breit">Email<input', '<label class="breit">E-Mail<input'),
+ ('>Request appointment</button>', '>Termin anfragen</button>'),
+ ('>Your email program opens with the request filled in.</p>', '>Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage.</p>'),
+ ('src="termin.js"', 'src="/termin.js"'),
 ]
 GEMEINSAM = [
  ('>Imprint</a>', '>Impressum</a>'), ('>Privacy</a>', '>Datenschutz</a>'),
@@ -73,7 +88,7 @@ def pfade(s, en_ziel):
     s = s.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
     s = s.replace('href="impressum.html"', 'href="/de/impressum.html"').replace('href="datenschutz.html"', 'href="/de/datenschutz.html"')
     s = s.replace('<a class="marke" href="/">', '<a class="marke" href="/de/">')
-    for a in ['services', 'work', 'approach', 'about']:
+    for a in ['services', 'work', 'approach', 'about', 'contact']:
         s = s.replace(f'href="/#{a}"', f'href="/de/#{a}"')
     return s
 
@@ -134,7 +149,7 @@ RECHT = {
     <p>Vertreten durch Michael Reichl<br>E-Mail: {MAIL}</p>
 
     <h2>2. Überblick</h2>
-    <p>Diese Website ist eine Unternehmensvorstellung. Sie enthält keine Kontaktformulare, keinen Newsletter, keine Analyse- oder Tracking-Werkzeuge, keine Werbe-Cookies und keine eingebetteten Inhalte sozialer Netzwerke. Personenbezogene Daten werden nur im unten beschriebenen Umfang verarbeitet.</p>
+    <p>Diese Website ist eine Unternehmensvorstellung. Sie enthält keine serverseitigen Kontaktformulare, keinen Newsletter, keine Analyse- oder Tracking-Werkzeuge, keine Werbe-Cookies und keine eingebetteten Inhalte sozialer Netzwerke. Personenbezogene Daten werden nur im unten beschriebenen Umfang verarbeitet.</p>
 
     <h2>3. Hosting und Server-Logdateien</h2>
     <p>Diese Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA gehostet. Beim Besuch der Website erhebt der Hosting-Anbieter automatisch Informationen, die Ihr Browser übermittelt (Server-Logdateien): IP-Adresse, Datum und Uhrzeit der Anfrage, aufgerufene Seite, Browsertyp und -version, Betriebssystem und Referrer-URL. Diese Daten sind für eine sichere und zuverlässige Auslieferung der Website erforderlich und werden nach kurzer Zeit gelöscht.</p>
@@ -145,6 +160,8 @@ RECHT = {
 
     <h2>5. Kontakt per E-Mail</h2>
     <p>Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir die von Ihnen mitgeteilten Daten (z. B. Name, E-Mail-Adresse, Inhalt Ihrer Nachricht), um Ihre Anfrage zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, sonst Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+    <p>Das Terminformular auf dieser Website sendet oder speichert keine Daten. Es öffnet nur Ihr eigenes E-Mail-Programm mit einer vorausgefüllten Nachricht an uns; verarbeitet werden die Daten erst, wenn Sie diese E-Mail absenden.</p>
 
     <h2>6. Cookies</h2>
     <p>Diese Website setzt keine einwilligungspflichtigen Cookies.</p>
@@ -162,6 +179,6 @@ for datei, (titel, desc, inhalt) in RECHT.items():
     s = re.sub(r'<title>[^<]*</title>', f'<title>{titel} | MR 28 Growth LLC</title>', s)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s)
     s = s.replace('<html lang="en">', '<html lang="de">')
-    s = ersetze(s, [('>Services</a>', '>Leistungen</a>'), ('>Work</a>', '>Projekte</a>'), ('>Approach</a>', '>Ablauf</a>'), ('>About</a>', '>Über uns</a>')] + GEMEINSAM, datei)
+    s = ersetze(s, [('>Services</a>', '>Leistungen</a>'), ('>Work</a>', '>Projekte</a>'), ('>Approach</a>', '>Ablauf</a>'), ('>About</a>', '>Über uns</a>'), ('>Contact</a>', '>Kontakt</a>')] + GEMEINSAM, datei)
     open('de/' + datei, 'w').write(sprache(pfade(s, '/' + datei), '/' + datei, '/de/' + datei))
 print('de/ gebaut')

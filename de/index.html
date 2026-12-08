@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MR 28 Growth LLC | B2B-Vertrieb und Marketing</title>
 <meta name="description" content="MR 28 Growth LLC ist eine B2B-Agentur für Vertrieb und Marketing. Wir schalten bezahlte Werbung und vereinbaren qualifizierte Verkaufstermine für unsere Kunden.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MR 28 Growth LLC">
+<meta property="og:title" content="MR 28 Growth LLC | B2B-Vertrieb und Marketing">
+<meta property="og:description" content="Wir schalten bezahlte Werbung und vereinbaren qualifizierte Verkaufstermine für unsere Kunden.">
+<meta property="og:url" content="https://www.diekundenmaschine.de/de/">
+<meta property="og:image" content="https://www.diekundenmaschine.de/assets/img/vorschau-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/img/mr28-logo.svg">
 <link rel="alternate" hreflang="en" href="https://www.diekundenmaschine.de/">
 <link rel="alternate" hreflang="de" href="https://www.diekundenmaschine.de/de/">
@@ -20,6 +30,7 @@
       <a href="#work">Projekte</a>
       <a href="#approach">Ablauf</a>
       <a href="#about">Über uns</a>
+      <a href="#contact">Kontakt</a>
     </nav>
     <div class="sprache" aria-label="Sprache"><a href="/" hreflang="en" lang="en">EN</a><a class="an" href="#" aria-current="true">DE</a></div>
   </div>
@@ -156,6 +167,28 @@
       </dl>
     </div>
   </section>
+  <section class="abschnitt" id="contact">
+    <div class="rahmen termin">
+      <div class="termin__text">
+        <h2>Termin buchen</h2>
+        <p>Wählen Sie einen Tag und eine Uhrzeit, die Ihnen passen. Michael bestätigt den Termin per E-Mail.</p>
+        <p class="leise">Oder direkt schreiben: <a href="mailto:reichl.michael11@gmail.com">reichl.michael11@gmail.com</a></p>
+      </div>
+      <form class="termin__karte" id="termin" novalidate>
+        <div class="termin__kopf"><b>Tag wählen</b><span>Zeiten in MEZ · 30 Min. · Videocall</span></div>
+        <div class="termin__tage" id="termin-tage" role="listbox" aria-label="Tag"></div>
+        <div class="termin__kopf"><b>Uhrzeit wählen</b></div>
+        <div class="termin__zeiten" id="termin-zeiten" role="listbox" aria-label="Uhrzeit"></div>
+        <div class="termin__felder">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Firma<input name="firma" autocomplete="organization"></label>
+          <label class="breit">E-Mail<input name="mail" type="email" autocomplete="email" required></label>
+        </div>
+        <button class="knopf termin__senden" type="submit">Termin anfragen</button>
+        <p class="termin__hinweis" id="termin-hinweis" aria-live="polite">Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage.</p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer class="fuss">
@@ -169,5 +202,6 @@
 </footer>
 
 <script src="/bewegung.js"></script>
+<script src="/termin.js"></script>
 </body>
 </html>

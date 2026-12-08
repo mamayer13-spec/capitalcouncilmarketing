@@ -312,3 +312,28 @@ html[lang="de"] .hero h1 { font-size: clamp(2.2rem, 5.4vw, 4.9rem); }
 .sprache a:last-child { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2038%2026%22%3E%3Crect%20width%3D%2238%22%20height%3D%229%22%20fill%3D%22%23000%22/%3E%3Crect%20y%3D%228.66%22%20width%3D%2238%22%20height%3D%228.67%22%20fill%3D%22%23DD0000%22/%3E%3Crect%20y%3D%2217.33%22%20width%3D%2238%22%20height%3D%228.67%22%20fill%3D%22%23FFCE00%22/%3E%3C/svg%3E"); }
 .sprache a.an { opacity: 1; filter: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--c2); }
 .sprache a:hover { opacity: 1; filter: none; transform: translateY(-1px); }
+
+/* Terminanfrage (8.12.) */
+.termin { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: start; }
+.termin__text p { font-size: 1.1rem; color: var(--leise); max-width: 26em; }
+.termin__karte { background: #fff; border: 1px solid var(--rand); border-radius: 28px; padding: 28px; box-shadow: 0 1px 2px rgba(10,37,64,.04), 0 24px 56px color-mix(in srgb, var(--c2) 12%, transparent); }
+.termin__kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 4px 0 12px; font-size: 15px; flex-wrap: wrap; }
+.termin__kopf span { font-size: 13px; color: var(--leise); }
+.termin__tage { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 22px; }
+.termin__zeiten { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 22px; }
+.termin__wahl { font: inherit; cursor: pointer; border: 1px solid var(--rand); background: #F7F9FC; color: var(--text); border-radius: 14px; padding: 10px 4px; display: grid; gap: 1px; justify-items: center; font-size: 14px; font-weight: 600; transition: background .2s, border-color .2s, transform .2s; }
+.termin__wahl small { font-size: 11.5px; font-weight: 500; color: var(--leise); }
+.termin__wahl b { font-size: 20px; letter-spacing: -0.02em; }
+.termin__wahl:hover { border-color: color-mix(in srgb, var(--c2) 40%, white); transform: translateY(-1px); }
+.termin__wahl.an { background: var(--glanz); border-color: transparent; color: #fff; box-shadow: inset 0 1px 3px rgba(255,255,255,.45), 0 10px 22px color-mix(in srgb, var(--c2) 30%, transparent); }
+.termin__wahl.an small { color: rgba(255,255,255,.8); }
+.termin__felder { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.termin__felder label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--leise); }
+.termin__felder .breit { grid-column: 1 / -1; }
+.termin__felder input { font: inherit; font-size: 15px; color: var(--text); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rand); background: #F7F9FC; outline: none; transition: border-color .2s, box-shadow .2s; }
+.termin__felder input:focus { border-color: var(--c2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c2) 15%, transparent); background: #fff; }
+.termin__senden { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 1.05rem; }
+.termin__hinweis { margin: 12px 0 0; font-size: 13px; color: var(--leise); text-align: center; }
+.termin__hinweis.fehler { color: #B42318; }
+@media (max-width: 960px) { .termin { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 560px) { .termin__tage { grid-template-columns: repeat(5, 1fr); gap: 6px; } .termin__zeiten { grid-template-columns: repeat(3, 1fr); } .termin__felder { grid-template-columns: 1fr; } .termin__karte { padding: 20px; } }
