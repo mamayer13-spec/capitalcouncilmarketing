@@ -21,8 +21,10 @@
   ];
   var MR28FORM = "M0 70 V10 Q0 0 10 0 H22 Q26 0 28 3.5 L38 21 L48 3.5 Q50 0 54 0 H76 Q100 0 100 22 Q100 39 87 44 L99.5 73 Q102 80 94 80 H84 Q80 80 78.5 76.5 L69 54 H65 V74 Q65 80 59 80 H52 Q46 80 46 74 V62 Q46 57 41 57 H31 Q26 57 26 62 V74 Q26 80 20 80 H10 Q0 80 0 70 Z";
   var LOGOS = [
-    { n: "MR 28 frei", frei: true },
-    { n: "MR 28 Kachel", kachel: true },
+    { n: "Blöcke", bloecke: 4 },
+    { n: "Blöcke verbunden", bloecke: 0 },
+    { n: "Blöcke Kachel", bloecke: 4, kachel: true },
+    { n: "MR 28 rund", frei: true },
     { n: "Trichter", g: '<rect x="14" y="15" width="36" height="7" rx="3.5" fill="#fff" opacity=".5"/><rect x="19" y="26" width="26" height="7" rx="3.5" fill="#fff" opacity=".75"/><rect x="24" y="37" width="16" height="7" rx="3.5" fill="#fff"/><circle cx="32" cy="51" r="4" fill="#fff"/>' },
     { n: "Weg", g: '<path d="M19 40c0-10 26-6 26-16" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 6"/><circle cx="19" cy="46" r="5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="45" cy="19" r="6.5" fill="#fff"/>' },
     { n: "MR", g: '<path d="M13 46V19l11.5 13L36 19v27M36 19h6.5a7.5 7.5 0 0 1 0 15H36M42 34l9 12" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>' },
@@ -42,11 +44,26 @@
     '.auswahl button.an{background:#23262F;color:#fff;border-color:#23262F}.auswahl i{display:inline-block;width:14px;height:14px;border-radius:50%}' +
     '.auswahl__kopf{display:flex;justify-content:space-between;align-items:center;font-weight:700}.auswahl__zu{border:0!important;background:none!important;font-size:18px!important}' +
     '.auswahl--klein{width:auto}.auswahl--klein .auswahl__rumpf{display:none}.auswahl__stand{margin-top:12px;font-size:12px;color:#6B7280}' +
-    '.marke__zeichen{display:block}.marke__zeichen--frei{width:56px!important;height:45px!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--c2) 30%,transparent))}';
+    '.auswahl button svg{width:22px!important;height:20px!important;filter:none!important;box-shadow:none!important}.marke__zeichen{display:block}.marke__zeichen--bloecke{width:68px!important;height:36px!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--c2) 30%,transparent))}.marke__zeichen--frei{width:56px!important;height:45px!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--c2) 30%,transparent))}';
   document.head.appendChild(stil);
 
+  function bloeckeForm(gap) {
+    var x = 50 + gap;
+    return '<path d="M8 0 H11 L25 18 L39 0 H42 Q50 0 50 8 V48 Q50 56 42 56 H8 Q0 56 0 48 V8 Q0 0 8 0 Z"/>' +
+      '<path d="M' + x + ' 8 Q' + x + ' 0 ' + (x + 8) + ' 0 H' + (x + 32) + ' Q' + (x + 50) + ' 0 ' + (x + 50) + ' 18 V24 L' + (x + 30) + ' 37 L' + (x + 50) + ' 50 Q' + (x + 50) + ' 56 ' + (x + 44) + ' 56 H' + (x + 8) + ' Q' + x + ' 56 ' + x + ' 48 Z"/>';
+  }
+  function bloeckeMaske(id, gap) {
+    var cx = 68 + gap;
+    return '<mask id="lb' + id + '"><rect x="-10" y="-10" width="140" height="90" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 33.5 Q18.5 27 25 27 Q31.5 27 31.5 33 Q31.5 37 27.5 41 L19 48.5 H32"/><circle cx="' + cx + '" cy="32.2" r="4.6"/><circle cx="' + cx + '" cy="43" r="6"/></g></mask>';
+  }
   function logoSvg(i, id) {
     var L = LOGOS[i];
+    if (L.bloecke !== undefined) {
+      var gv = '<linearGradient id="lg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".5" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient>';
+      var w = 100 + L.bloecke;
+      if (L.kachel) return '<svg class="marke__zeichen" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs>' + gv + bloeckeMaske(id, L.bloecke) + '</defs><rect width="64" height="64" rx="18" fill="url(#lg' + id + ')"/><g transform="translate(' + (32 - w * 0.25) + ' 25) scale(.5)"><g fill="#fff" mask="url(#lb' + id + ')">' + bloeckeForm(L.bloecke) + '</g></g></svg>';
+      return '<svg class="marke__zeichen marke__zeichen--bloecke" viewBox="0 0 ' + w + ' 56" aria-hidden="true"><defs>' + gv + bloeckeMaske(id, L.bloecke) + '</defs><g fill="url(#lg' + id + ')" mask="url(#lb' + id + ')">' + bloeckeForm(L.bloecke) + '</g></svg>';
+    }
     var maske = '<mask id="lm' + id + '"><rect x="-10" y="-10" width="130" height="110" fill="#fff"/><text x="47" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="27" letter-spacing="-1.4" fill="#000">28</text></mask>';
     var verlauf = '<linearGradient id="lg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".5" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient>';
     if (L.frei) return '<svg class="marke__zeichen marke__zeichen--frei" viewBox="0 0 100 80" width="43" height="34" aria-hidden="true"><defs>' + maske + verlauf + '</defs><path d="' + MR28FORM + '" fill="url(#lg' + id + ')" mask="url(#lm' + id + ')"/></svg>';
