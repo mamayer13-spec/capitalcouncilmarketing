@@ -43,7 +43,7 @@ a { color: var(--blau); text-decoration: none; }
 .kopf { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(227, 235, 245, 0.8); }
 .kopf__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.marke { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); font-size: 1.05rem; letter-spacing: -0.01em; }
+.marke { display: flex; align-items: center; gap: 4px; font-weight: 700; color: var(--text); font-size: 1.05rem; letter-spacing: -0.01em; }
 .marke__zeichen { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 6px 14px color-mix(in srgb, var(--c2) 28%, transparent); }
 .marke__wort { font-stretch: 115%; font-weight: 800; letter-spacing: -0.02em; font-size: 1.1rem; }
 .marke__wort b { font-weight: 500; color: var(--blau); }
