@@ -286,3 +286,10 @@ a { color: var(--blau); text-decoration: none; }
 h1, h2, .hero h1, .karte > h3, .projekt h3, .schritte h3 { letter-spacing: -0.045em; font-stretch: 100%; }
 .marke { gap: 4px; }
 .marke__zeichen--potenz { width: 72px; height: 42px; border-radius: 0; box-shadow: none; }
+
+/* Rechtsseiten (8.12.) */
+.recht__inner { max-width: 760px; }
+.recht h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 8px; }
+.recht h2 { font-size: 1.25rem; letter-spacing: -0.02em; margin: 40px 0 10px; }
+.recht p { color: #3A4556; }
+.fehlt { background: #FEF3C7; color: #92400E; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
