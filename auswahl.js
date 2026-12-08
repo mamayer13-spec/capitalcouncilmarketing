@@ -20,14 +20,14 @@
     { n: "Petrol", c: ["#2BB3C9", "#0E7490", "#0B5566", "#22D3EE"] }
   ];
   var LOGOS = [
-    { n: "Treppe", g: '<path d="M14 46h10v-9h10v-9h10v-9h6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="19" r="5" fill="#fff"/>' },
-    { n: "Balken", g: '<rect x="14" y="36" width="9" height="14" rx="3" fill="#fff" opacity=".55"/><rect x="27.5" y="26" width="9" height="24" rx="3" fill="#fff" opacity=".8"/><rect x="41" y="14" width="9" height="36" rx="3" fill="#fff"/>' },
-    { n: "M", g: '<path d="M15 46V20l17 17 17-17v26" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' },
-    { n: "Ring", g: '<circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="5"/><path d="M32 15a17 17 0 0 1 17 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="6" fill="#fff"/>' },
-    { n: "28", g: '<text x="32" y="43" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="30" letter-spacing="-1.5" fill="#fff">28</text>' },
-    { n: "Pfeil", g: '<path d="M18 46L46 18M26 18h20v20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' }
+    { n: "Trichter", g: '<rect x="14" y="15" width="36" height="7" rx="3.5" fill="#fff" opacity=".5"/><rect x="19" y="26" width="26" height="7" rx="3.5" fill="#fff" opacity=".75"/><rect x="24" y="37" width="16" height="7" rx="3.5" fill="#fff"/><circle cx="32" cy="51" r="4" fill="#fff"/>' },
+    { n: "Weg", g: '<path d="M19 40c0-10 26-6 26-16" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 6"/><circle cx="19" cy="46" r="5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="45" cy="19" r="6.5" fill="#fff"/>' },
+    { n: "MR", g: '<path d="M13 46V19l11.5 13L36 19v27M36 19h6.5a7.5 7.5 0 0 1 0 15H36M42 34l9 12" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { n: "Ebenen", g: '<rect x="13" y="22" width="29" height="29" rx="9" fill="#fff" opacity=".35"/><rect x="22" y="13" width="29" height="29" rx="9" fill="#fff"/><path d="M30.5 33.5l12-12M33 21.5h9.5V31" fill="none" style="stroke:var(--c3)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { n: "28", g: '<text x="31" y="43.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="29" letter-spacing="-2" fill="#fff">28</text>' },
+    { n: "Winkel", g: '<path d="M18 48l14-11 14 11" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 38l14-11 14 11" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 28l14-11 14 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' }
   ];
-  var stand = { s: 0, f: 0, l: 0 };
+  var stand = { s: 2, f: 3, l: 0 };
   try { var h = location.hash.match(/s(\d+)f(\d+)l(\d+)/); if (h) stand = { s: +h[1], f: +h[2], l: +h[3] }; } catch (e) {}
 
   var stil = document.createElement("style");
@@ -43,7 +43,7 @@
   document.head.appendChild(stil);
 
   function logoSvg(i, id) {
-    return '<svg class="marke__zeichen" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".5" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient><linearGradient id="lh' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg' + id + ')"/><rect width="64" height="64" rx="18" fill="url(#lh' + id + ')"/>' + LOGOS[i].g + '</svg>';
+    return '<svg class="marke__zeichen" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".5" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient><linearGradient id="lh' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="ls' + id + '" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#06123a" flood-opacity=".35"/></filter></defs><rect width="64" height="64" rx="18" fill="url(#lg' + id + ')"/><rect width="64" height="64" rx="18" fill="url(#lh' + id + ')"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="17.3" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.2"/><g filter="url(#ls' + id + ')">' + LOGOS[i].g + '</g></svg>';
   }
   function anwenden() {
     var r = document.documentElement.style, sch = SCHRIFTEN[stand.s], fa = FARBEN[stand.f];
@@ -76,6 +76,7 @@
     if (b.hasAttribute("data-zu")) { leiste.classList.toggle("auswahl--klein"); zeichnen(); return; }
     stand[b.dataset.k] = +b.dataset.i; anwenden();
   });
+  window.MR28 = { LOGOS: LOGOS, logoSvg: logoSvg };
   document.body.appendChild(leiste);
   anwenden();
 })();
